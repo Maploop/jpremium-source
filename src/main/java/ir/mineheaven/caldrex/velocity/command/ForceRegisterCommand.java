@@ -42,7 +42,6 @@ public class ForceRegisterCommand extends AbstractVelocityForceCommand {
                 this.messageHandler.clearActionBar(user);
                 this.messageHandler.removeBossBar(user);
                 this.messageHandler.sendTitle(user, "registerSuccessRegistered");
-                this.redirectHandler.sendBackendData(user, player);
                 this.redirectHandler.redirectToMainServer(user);
                 if (user.hasSession()) {
                     this.plugin.fireEventAsync((Object) (new UserEvent.StartSession(user, player)));

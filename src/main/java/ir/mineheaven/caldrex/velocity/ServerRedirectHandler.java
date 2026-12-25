@@ -2,17 +2,11 @@ package ir.mineheaven.caldrex.velocity;
 
 import ir.mineheaven.caldrex.common.DatabaseDAO;
 import ir.mineheaven.caldrex.common.CaldrexUserImpl;
-import ir.mineheaven.caldrex.common.CaldrexUtils;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
-import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
-import net.kyori.adventure.text.Component;
 
-import java.io.ByteArrayOutputStream;
-import java.io.DataOutputStream;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ServerRedirectHandler {
@@ -91,35 +85,6 @@ public class ServerRedirectHandler {
             return mainServers.isEmpty() ? null : this.getRandomServer(mainServers);
         } else {
             return limboServers.isEmpty() ? null : this.getRandomServer(limboServers);
-        }
-    }
-
-    /** Sends the session state to the backend using the JAR's four-field wire format. */
-    public void sendBackendData(CaldrexUserImpl profile, Player player) {
-        ServerConnection backend = player.getCurrentServer().orElse(null);
-        if (backend == null) {
-            this.plugin.getLogger().warning(
-                    "Could not send data to a back-end server for player %s because the player isn't connected to any server!"
-                            .formatted(profile.getLastNickname()));
-            return;
-        }
-
-        ByteArrayOutputStream payload = new ByteArrayOutputStream();
-        DataOutputStream fields = new DataOutputStream(payload);
-        String loginState = profile.getLoginState().name();
-        String captchaCode = profile.getCaptchaCode();
-        String accessToken = this.config.getString("accessToken");
-        String profileJson = CaldrexUtils.toBackendJson(profile);
-
-        try {
-            fields.writeUTF(Objects.requireNonNull(accessToken, "accessToken"));
-            fields.writeUTF(Objects.requireNonNull(loginState, "state"));
-            fields.writeUTF(Objects.requireNonNull(captchaCode, "captchaCode"));
-            fields.writeUTF(Objects.requireNonNull(profileJson, "extraData"));
-            backend.sendPluginMessage(CaldrexVelocity.STATE_CHANNEL, payload.toByteArray());
-        } catch (Throwable exception) {
-            player.disconnect(Component.text("Could not send data to a Spigot server!"));
-            exception.printStackTrace();
         }
     }
 }

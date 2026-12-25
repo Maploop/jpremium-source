@@ -64,7 +64,6 @@ public class LoginCommand extends AbstractVelocityPlayerCommand {
             this.messageHandler.sendMessage(user, "loginReminderSecondFactor");
         }
 
-        this.redirectHandler.sendBackendData(user, player);
         this.redirectHandler.redirectToMainServer(user);
         this.database.updateUser(user);
         this.plugin.fireEventAsync((Object) (new UserEvent.Login(user, player)));

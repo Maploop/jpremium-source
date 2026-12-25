@@ -6,7 +6,7 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.player.ServerPostConnectEvent;
 import com.velocitypowered.api.proxy.Player;
 
-/** Forwards the player's current session state each time a backend server is connected. */
+/** Sends the pending last-server redirection message after a server connection. */
 public class ServerPostConnectListener {
     private final CaldrexVelocity plugin;
 
@@ -22,7 +22,6 @@ public class ServerPostConnectListener {
                 profile.setRedirectingToLastServer(false);
                 plugin.getMessageHandler().sendMessage(profile, "lastServerRedirection");
             }
-            plugin.getRedirectHandler().sendBackendData(profile, player);
         });
     }
 }

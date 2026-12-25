@@ -87,7 +87,6 @@ public class RegisterCommand extends AbstractVelocityPlayerCommand {
             this.messageHandler.clearActionBar(user);
             this.messageHandler.removeBossBar(user);
             this.messageHandler.sendTitle(user, "registerSuccessRegistered");
-            this.redirectHandler.sendBackendData(user, player);
             this.redirectHandler.redirectToMainServer(user);
             this.database.updateUser(user);
             this.plugin.fireEventAsync((Object) (new UserEvent.Register(user, player)));

@@ -1,7 +1,7 @@
 #+------------------------------------------------------------------------------------------------------+#
 #|                                                                                                      |#
 #|                                                                                                      |#
-#|                                            J P R E M I U M                                           |#
+#|                                            C A L D R E X                                             |#
 #|                                        C O N F I G U R A T I O N                                     |#
 #|                                                                                                      |#
 #|                                                                                                      |#
@@ -94,7 +94,7 @@ floodgateSupport: false
 
 # Should Caldrex verify captcha codes which are entered by cracked players.
 # If you set disable it, please also set 'captchaMapSlot' to '-1' in your Caldrex configuration files on all your Spigot servers.
-verifyCaptchaCode: true
+verifyCaptchaCode: false
 
 # Should Caldrex require to confirm a password in the register, change password and create password commands?
 # If you enable it, please do not forget to change the usage messages in the message file.
