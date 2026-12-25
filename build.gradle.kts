@@ -47,3 +47,14 @@ tasks.shadowJar {
 
 tasks.jar { enabled = false }
 tasks.build { dependsOn(tasks.shadowJar) }
+
+// googleauth pulls in Apache HttpClient only for its QR URL helper, which Caldrex does not use.
+configurations.runtimeClasspath {
+    exclude(group = "org.apache.httpcomponents")
+    exclude(group = "commons-logging")
+}
+
+tasks.shadowJar {
+    exclude("META-INF/maven/**")
+    exclude("org/apache/commons/codec/language/**", "org/apache/commons/codec/digest/**")
+}
