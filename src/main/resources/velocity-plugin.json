@@ -1,0 +1,1 @@
+{"id":"caldrex","name":"Caldrex","version":"1.26.0","description":"A modern authentication plugin for Minecraft proxy servers.","authors":["Jakubson"],"dependencies":[],"main":"ir.mineheaven.caldrex.velocity.CaldrexVelocity"}
