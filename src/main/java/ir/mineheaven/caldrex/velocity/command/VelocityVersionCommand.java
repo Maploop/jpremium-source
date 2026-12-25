@@ -11,7 +11,7 @@ public class VelocityVersionCommand implements RawCommand {
 
     public VelocityVersionCommand(CaldrexVelocity plugin) {
         String version = plugin.getProxyServer().getPluginManager().getPlugin("caldrex").orElseThrow().getDescription().getVersion().orElse("<unknown>");
-        String message = String.format("&8[&a&l»&8] &7Caldrex &a%s &7by &aJakubson", version);
+        String message = String.format("&8[&a&l»&8] &7Caldrex &a%s &7by &aMohammadFd", version);
         this.versionMessage = LegacyComponentSerializer.legacyAmpersand().deserialize(message);
     }
 

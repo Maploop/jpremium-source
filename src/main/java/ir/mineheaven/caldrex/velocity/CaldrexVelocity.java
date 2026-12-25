@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
         id = "caldrex",
         name = "Caldrex",
         version = "1.26.0",
-        authors = {"Jakubson"},
+        authors = {"MohammadFd"},
         description = "A modern authentication plugin for Minecraft proxy servers."
 )
 /** Velocity entry point for loading plugin services, registering commands, and managing their lifecycle. */
@@ -296,7 +296,7 @@ public class CaldrexVelocity implements LoginEventListener {
             this.logger.severe("* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *");
             this.logger.severe("It seems it is your first time you have used Caldrex and you have not configured it yet!");
             this.logger.severe("You need to install Caldrex correctly so that your server can run!");
-            this.logger.severe("If you have troubles with installation, you can contact with the author: https://www.spigotmc.org/conversations/add?to=Jakubson");
+            this.logger.severe("If you have troubles with installation, you can contact the author: MohammadFd");
             this.logger.severe("* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *");
             this.proxyServer.shutdown();
             return false;
