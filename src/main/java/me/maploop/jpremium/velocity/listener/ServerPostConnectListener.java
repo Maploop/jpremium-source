@@ -1,0 +1,27 @@
+package me.maploop.jpremium.velocity.listener;
+
+import me.maploop.jpremium.common.SessionCache;
+import me.maploop.jpremium.velocity.CaldrexVelocity;
+import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.player.ServerPostConnectEvent;
+import com.velocitypowered.api.proxy.Player;
+
+/** Sends the pending last-server redirection message after a server connection. */
+public class ServerPostConnectListener {
+    private final CaldrexVelocity plugin;
+
+    public ServerPostConnectListener(CaldrexVelocity plugin) {
+        this.plugin = plugin;
+    }
+
+    @Subscribe
+    public void onServerConnected(ServerPostConnectEvent event) {
+        Player player = event.getPlayer();
+        SessionCache.fromUUID(player.getUniqueId()).ifPresent(profile -> {
+            if (profile.isRedirectingToLastServer()) {
+                profile.setRedirectingToLastServer(false);
+                plugin.getMessageHandler().sendMessage(profile, "lastServerRedirection");
+            }
+        });
+    }
+}
